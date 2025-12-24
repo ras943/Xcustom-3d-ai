@@ -6,6 +6,7 @@ import { CartModalComponent } from './components/cart-modal/cart-modal.component
 import { CartService, CartItem } from './services/cart.service';
 import { ToastComponent } from './components/toast/toast.component';
 import { ToastService } from './services/toast.service';
+import { SpeedInsightsDirective } from './directives/speed-insights.directive';
 
 @Component({
   selector: 'app-root',
@@ -18,9 +19,11 @@ import { ToastService } from './services/toast.service';
     CustomOrderModalComponent,
     CartModalComponent,
     ToastComponent,
+    SpeedInsightsDirective,
   ],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { appSpeedInsights: '' },
 })
 export class AppComponent {
   isCustomOrderModalOpen = signal(false);
