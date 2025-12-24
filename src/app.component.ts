@@ -6,6 +6,7 @@ import { CartModalComponent } from './components/cart-modal/cart-modal.component
 import { CartService, CartItem } from './services/cart.service';
 import { ToastComponent } from './components/toast/toast.component';
 import { ToastService } from './services/toast.service';
+import { AnalyticsService } from './services/analytics.service';
 
 @Component({
   selector: 'app-root',
@@ -29,6 +30,7 @@ export class AppComponent {
 
   cartService = inject(CartService);
   private toastService = inject(ToastService);
+  private analyticsService = inject(AnalyticsService);
 
   openCustomOrderModal(description: string | null = null): void {
     this.customOrderDescription.set(description);
@@ -42,6 +44,9 @@ export class AppComponent {
 
   handleCustomOrderSubmit(formData: any): void {
     console.log('Custom order submitted:', formData);
+    this.analyticsService.trackEvent('custom_order_submitted', {
+      description: formData.description ? 'provided' : 'not_provided',
+    });
     this.toastService.show('Thank you for your custom order request! We will contact you shortly.', 'success', 5000);
     this.closeCustomOrderModal();
   }
